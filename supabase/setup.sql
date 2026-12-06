@@ -21,7 +21,8 @@ create table if not exists public.registrations (
   mobile text not null,
   bkash_sender text not null,
   transaction_id text not null,
-  session text not null default '2024–25' check (session = '2024–25'),
+  session text not null default '2025-26' check (session in ('2024–25','2025-26')),
+  group_name text not null default 'Science' check (group_name in ('Science','Humanities','Business Studies')),
   fee_amount integer not null default 500 check (fee_amount = 500),
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   receipt_path text,
@@ -43,7 +44,7 @@ on public.registrations for insert to anon, authenticated
 with check (
   status = 'pending' and qr_token is null and checked_in_at is null
   and verified_by is null and verified_at is null
-  and fee_amount = 500 and session = '2024–25'
+  and fee_amount = 500 and session in ('2024–25','2025-26') and group_name in ('Science','Humanities','Business Studies')
 );
 
 drop policy if exists "Admins can view registrations" on public.registrations;
