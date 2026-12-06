@@ -130,3 +130,9 @@ on storage.objects for select to authenticated
 using (bucket_id = 'payment-receipts' and public.is_lastwar_admin());
 
 -- No public select, update or delete policy is created for registrations.
+
+
+-- Explicit API grants; row-level security above remains the access boundary.
+grant insert on table public.registrations to anon, authenticated;
+grant select, update on table public.registrations to authenticated;
+grant select on table public.admin_users to authenticated;
