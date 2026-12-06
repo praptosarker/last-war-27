@@ -1,14 +1,15 @@
--- LAST WAR 27: fix registration insert policy for the current ৳1,500 form.
--- Run this once in Supabase SQL Editor.
+-- LAST WAR 27: preserve historical 500-fee rows while requiring 1500 for new public registrations.
 
 alter table public.registrations
   alter column fee_amount set default 1500;
 
+-- Older registrations may still have fee_amount = 500.
 alter table public.registrations
   drop constraint if exists registrations_fee_amount_check;
 
 alter table public.registrations
-  add constraint registrations_fee_amount_check check (fee_amount = 1500);
+  add constraint registrations_fee_amount_check
+  check (fee_amount in (500, 1500));
 
 drop policy if exists "Public can submit pending registration" on public.registrations;
 
