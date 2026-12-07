@@ -17,7 +17,7 @@ begin
     return jsonb_build_object('result','not_found');
   end if;
 
-  select id, full_name, college_id, group_name, session, status, qr_token
+  select id, full_name, college_id, group_name, t_shirt_size, session, status, qr_token, gate_pass_number
     into r
   from public.registrations
   where id = p_registration_id
@@ -44,6 +44,8 @@ begin
       'full_name',r.full_name,
       'college_id',r.college_id,
       'group_name',r.group_name,
+      't_shirt_size',r.t_shirt_size,
+      'gate_pass_number',r.gate_pass_number,
       'session',r.session,
       'qr_token',r.qr_token
     );
