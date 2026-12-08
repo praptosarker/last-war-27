@@ -160,7 +160,7 @@ begin
   if v_existing_role = 'admin' then raise exception 'This account is already an administrator'; end if;
 
   select count(*) into v_count from public.admin_users where role = 'moderator' and user_id <> v_user_id;
-  if v_count >= 4 then raise exception 'You can assign a maximum of 4 moderators'; end if;
+  if v_count >= 3 then raise exception 'You can assign a maximum of 3 moderators'; end if;
 
   insert into public.admin_users(user_id, display_name, role)
   values (v_user_id, v_name, 'moderator')
